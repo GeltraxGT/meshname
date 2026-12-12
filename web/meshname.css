@@ -1,0 +1,173 @@
+/* MeshName demo — dark, clean, no gradients, no glow. */
+:root {
+  --bg: #101418;
+  --panel: #171d24;
+  --panel-border: #2a333f;
+  --text: #e8edf2;
+  --muted: #a7b3c0;
+  --accent: #d9a441;
+  --holder: #4fb286;
+  --empty: #8fa1b3;
+  --dead: #c0574f;
+  --path: #e8edf2;
+  --focus: #7fc4e8;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+}
+
+.site-header, main, footer {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.site-header { padding-top: 40px; }
+.site-header h1 { margin: 0 0 8px; font-size: 2.4rem; letter-spacing: -0.02em; }
+.tagline { margin: 0 0 12px; font-size: 1.1rem; max-width: 44rem; }
+.honest-label {
+  margin: 0 0 8px;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-left-width: 4px;
+  background: var(--panel);
+  color: var(--text);
+  max-width: 52rem;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  padding: 20px;
+  margin: 24px 0;
+}
+.panel h2 { margin-top: 0; }
+
+.loading { color: var(--muted); }
+
+.demo-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 24px;
+  align-items: start;
+}
+@media (max-width: 860px) {
+  .demo-layout { grid-template-columns: minmax(0, 1fr); }
+}
+
+.graph-wrap { margin: 0; }
+#graph {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: #12181f;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+}
+
+.legend {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  padding: 0;
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.swatch {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  vertical-align: -2px;
+  margin-right: 6px;
+  text-align: center;
+  line-height: 14px;
+  font-size: 14px;
+}
+.swatch-holder { background: var(--holder); border: 2px solid var(--holder); outline: 1px solid var(--text); outline-offset: 2px; }
+.swatch-empty { background: transparent; border: 2px solid var(--empty); }
+.swatch-dead { color: var(--dead); border: none; font-weight: 700; }
+.swatch-origin { background: var(--holder); border: 3px solid var(--accent); }
+.swatch-path { background: transparent; border: none; border-top: 4px solid var(--path); border-radius: 0; height: 0; vertical-align: middle; }
+
+.demo-name code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  word-break: break-all;
+  color: var(--accent);
+}
+
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.controls button {
+  font: inherit;
+  padding: 9px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--panel-border);
+  background: #1f2833;
+  color: var(--text);
+  cursor: pointer;
+}
+.controls button:hover:not(:disabled) { border-color: var(--accent); }
+.controls button:disabled { opacity: 0.45; cursor: not-allowed; }
+.controls button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+#btn-publish { border-color: var(--accent); font-weight: 600; }
+
+.status {
+  min-height: 3.2em;
+  padding: 10px 12px;
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  background: #12181f;
+}
+
+.stats { margin: 16px 0; }
+.stats > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--panel-border);
+}
+.stats dt { color: var(--muted); }
+.stats dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.hint { color: var(--muted); font-size: 0.94rem; }
+
+.bench-source { color: var(--muted); }
+.table-wrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+caption { text-align: left; color: var(--muted); padding-bottom: 10px; }
+th, td {
+  text-align: right;
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--panel-border);
+  white-space: nowrap;
+}
+th:first-child, td:first-child { text-align: left; }
+thead th { color: var(--muted); font-weight: 600; }
+
+.how li { margin-bottom: 10px; }
+
+footer { color: var(--muted); padding-bottom: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
