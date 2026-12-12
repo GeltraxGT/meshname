@@ -1,0 +1,190 @@
+{
+  "rows": [
+    {
+      "size": 10,
+      "churn": 0.0,
+      "propagation_rounds": 2.8,
+      "propagation_messages": 35.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.17,
+      "dns_success_rate": 1.0
+    },
+    {
+      "size": 10,
+      "churn": 0.1,
+      "propagation_rounds": 2.8,
+      "propagation_messages": 35.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.53,
+      "dns_success_rate": 0.9
+    },
+    {
+      "size": 10,
+      "churn": 0.3,
+      "propagation_rounds": 2.8,
+      "propagation_messages": 35.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.11,
+      "dns_success_rate": 0.7
+    },
+    {
+      "size": 10,
+      "churn": 0.5,
+      "propagation_rounds": 2.8,
+      "propagation_messages": 35.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.5,
+      "dns_success_rate": 0.5
+    },
+    {
+      "size": 50,
+      "churn": 0.0,
+      "propagation_rounds": 4.8,
+      "propagation_messages": 253.8,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.36,
+      "dns_success_rate": 1.0
+    },
+    {
+      "size": 50,
+      "churn": 0.1,
+      "propagation_rounds": 4.8,
+      "propagation_messages": 253.8,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.97,
+      "dns_success_rate": 0.9
+    },
+    {
+      "size": 50,
+      "churn": 0.3,
+      "propagation_rounds": 4.8,
+      "propagation_messages": 253.8,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.72,
+      "dns_success_rate": 0.7
+    },
+    {
+      "size": 50,
+      "churn": 0.5,
+      "propagation_rounds": 4.8,
+      "propagation_messages": 253.8,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.11,
+      "dns_success_rate": 0.5
+    },
+    {
+      "size": 100,
+      "churn": 0.0,
+      "propagation_rounds": 6.0,
+      "propagation_messages": 641.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.4,
+      "dns_success_rate": 1.0
+    },
+    {
+      "size": 100,
+      "churn": 0.1,
+      "propagation_rounds": 6.0,
+      "propagation_messages": 641.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.47,
+      "dns_success_rate": 0.9
+    },
+    {
+      "size": 100,
+      "churn": 0.3,
+      "propagation_rounds": 6.0,
+      "propagation_messages": 641.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.15,
+      "dns_success_rate": 0.7
+    },
+    {
+      "size": 100,
+      "churn": 0.5,
+      "propagation_rounds": 6.0,
+      "propagation_messages": 641.4,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.17,
+      "dns_success_rate": 0.5
+    },
+    {
+      "size": 250,
+      "churn": 0.0,
+      "propagation_rounds": 7.2,
+      "propagation_messages": 1849.2,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.72,
+      "dns_success_rate": 1.0
+    },
+    {
+      "size": 250,
+      "churn": 0.1,
+      "propagation_rounds": 7.2,
+      "propagation_messages": 1849.2,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 25.34,
+      "dns_success_rate": 0.9
+    },
+    {
+      "size": 250,
+      "churn": 0.3,
+      "propagation_rounds": 7.2,
+      "propagation_messages": 1849.2,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.87,
+      "dns_success_rate": 0.7
+    },
+    {
+      "size": 250,
+      "churn": 0.5,
+      "propagation_rounds": 7.2,
+      "propagation_messages": 1849.2,
+      "resolve_hops": 0.0,
+      "resolve_latency_ms": 0.0,
+      "resolve_success_rate": 1.0,
+      "dns_latency_ms": 24.68,
+      "dns_success_rate": 0.5
+    }
+  ],
+  "notes": [
+    "Mesh numbers are measured from real Network simulation runs: publish one node's signed record by fanout gossip, then resolve it from random alive nodes.",
+    "Propagation rounds/messages are measured on publish, before churn; each churn level starts from an independent copy of the same published network (paired comparison).",
+    "After killing the churn fraction, 3 anti-entropy gossip rounds run to heal before resolving; healing messages are not counted in propagation_messages.",
+    "Resolve attempts: up to 20 random alive nodes per trial. A local-store hit is 0 hops and 0 ms (the common case once gossip has converged), so mesh resolve latency is mostly cache-hit latency; non-local resolves use the Network's simulated per-hop latency.",
+    "Mesh resolve_success_rate is the fraction of attempts that returned the verified record; hops/latency are averaged over successful attempts only (0.0 when none succeeded).",
+    "DNS model (assumption, not measured): one uncached round trip to a central resolver, 20 ms + Uniform(0, 10) ms seeded jitter.",
+    "DNS success model (assumption): the central server is a single point of failure -- it dies with probability equal to churn, causing total resolution failure; dns_success_rate is the expected value 1 - churn.",
+    "Simulation scale only: programmatic nodes, real gossip rules; not a production DNS replacement and not an internet-scale measurement."
+  ]
+}
