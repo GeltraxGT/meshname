@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeshName — gossip naming demo</title>
+<meta name="description" content="MeshName simulation: self-certifying names, signed records, gossip propagation, no central registry.">
+<link rel="stylesheet" href="meshname.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>MeshName</h1>
+  <p class="tagline">Names without a registry: a name is derived from its
+  owner&rsquo;s public key, records are signed, and they spread node to node
+  by gossip.</p>
+  <p class="honest-label">Simulation — programmatic nodes, real gossip rules.
+  This page mirrors the protocol in JavaScript (fanout push, verify-first,
+  breadth-first resolve); it holds no real keys and is not a production DNS
+  replacement.</p>
+</header>
+
+<main>
+  <section class="panel demo-panel" aria-labelledby="demo-heading">
+    <h2 id="demo-heading">Gossip demo</h2>
+    <p id="loading" class="loading" role="status">Loading simulation&hellip;</p>
+    <noscript><p class="loading">This demo needs JavaScript to run the
+    simulation. The protocol is specified in SPEC.md in the repository.</p></noscript>
+
+    <div class="demo-layout">
+      <figure class="graph-wrap">
+        <canvas id="graph" width="920" height="640" role="img"
+          aria-label="Network graph of about 60 nodes in a ring with extra random links. Filled ringed dots hold the record, hollow dots do not, crossed dots are dead."
+          aria-describedby="stats"></canvas>
+        <figcaption>
+          <ul class="legend">
+            <li><span class="swatch swatch-holder" aria-hidden="true"></span>
+              Holds the record (filled, ringed)</li>
+            <li><span class="swatch swatch-empty" aria-hidden="true"></span>
+              Alive, no record yet (hollow)</li>
+            <li><span class="swatch swatch-dead" aria-hidden="true">&times;</span>
+              Dead node (crossed)</li>
+            <li><span class="swatch swatch-origin" aria-hidden="true"></span>
+              Origin / publisher (amber ring)</li>
+            <li><span class="swatch swatch-path" aria-hidden="true"></span>
+              Resolution path (thick line)</li>
+          </ul>
+        </figcaption>
+      </figure>
+
+      <div class="side">
+        <p class="demo-name">Demo name (simulated):<br>
+          <code id="demo-name">generating&hellip;</code></p>
+
+        <div class="controls" role="group" aria-label="Simulation controls">
+          <button type="button" id="btn-publish" disabled>Publish</button>
+          <button type="button" id="btn-resolve" disabled>Resolve</button>
+          <button type="button" id="btn-kill" disabled>Kill 30% nodes</button>
+          <button type="button" id="btn-forge" disabled>Inject forged record</button>
+          <button type="button" id="btn-reset" disabled>Reset</button>
+        </div>
+
+        <p id="status" class="status" role="status" aria-live="polite">
+          Loading&hellip;</p>
+
+        <dl id="stats" class="stats">
+          <div><dt>Alive nodes</dt><dd id="stat-alive">–</dd></div>
+          <div><dt>Gossip rounds</dt><dd id="stat-rounds">0</dd></div>
+          <div><dt>Messages sent</dt><dd id="stat-messages">0</dd></div>
+          <div><dt>Reached</dt><dd id="stat-reached">0</dd></div>
+          <div><dt>Resolve hops</dt><dd id="stat-hops">–</dd></div>
+          <div><dt>Forgeries dropped</dt><dd id="stat-forgeries">0</dd></div>
+        </dl>
+
+        <p class="hint">Try: Publish and watch the record spread round by
+        round, Resolve from a random node (0 hops once it holds the record
+        locally), Kill 30% of nodes, then Resolve again — no central server
+        to lose. A forged record is dropped at the first honest node
+        (verify-first) and never forwarded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="bench-heading">
+    <h2 id="bench-heading">Benchmark: mesh gossip vs DNS-style central model</h2>
+    <p id="bench-source" class="bench-source" role="status">
+      Loading benchmark data&hellip;</p>
+    <div class="table-wrap">
+      <table id="bench-table">
+        <caption>Propagation and resolution by network size and churn.
+        Mesh columns are measured in simulation; DNS columns are a stated
+        model (20&nbsp;ms + jitter round trip; success = 1 &minus; churn,
+        because one central server dying means total failure).</caption>
+        <thead>
+          <tr>
+            <th scope="col">Size</th>
+            <th scope="col">Churn</th>
+            <th scope="col">Rounds</th>
+            <th scope="col">Messages</th>
+            <th scope="col">Resolve hops</th>
+            <th scope="col">Mesh ms</th>
+            <th scope="col">Mesh success</th>
+            <th scope="col">DNS ms (model)</th>
+            <th scope="col">DNS success (model)</th>
+          </tr>
+        </thead>
+        <tbody id="bench-body">
+          <tr><td colspan="9">Loading&hellip;</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="hint">Mesh resolve latency is mostly a local-store hit
+    (0 hops, 0&nbsp;ms) once gossip has converged; the DNS model is an
+    uncached round trip. The comparison that matters is failure shape:
+    mesh success degrades gradually, central success is all-or-nothing.</p>
+  </section>
+
+  <section class="panel" aria-labelledby="how-heading">
+    <h2 id="how-heading">How it works</h2>
+    <ol class="how">
+      <li><strong>Self-certifying name.</strong> The name is a hash of the
+      owner&rsquo;s Ed25519 public key, so anyone can check that a record&rsquo;s
+      key really owns its name. No registrar, no root zone.</li>
+      <li><strong>Signed records.</strong> Endpoints, sequence number and TTL
+      are signed by the owner key. Nodes reject bad signatures, name/key
+      mismatches, expired records and sequence replays.</li>
+      <li><strong>Gossip.</strong> On publish, every holder forwards the
+      record to a few random peers per round (fanout push); periodic
+      digest exchange (anti-entropy) heals churn losses. Verify-first:
+      a node checks a record before storing or forwarding it.</li>
+      <li><strong>Resolution.</strong> Check the local store first; on a
+      miss, query peers breadth-first and verify what comes back.</li>
+      <li><strong>Petnames.</strong> Humans keep a local book
+      (&ldquo;alice&rdquo; &rarr; mesh name) that never leaves their machine.</li>
+    </ol>
+    <p class="hint">Honest limits: key loss means name loss, Sybil and
+    eclipse attacks are mitigated at best (not solved), and this is a
+    simulation-scale prototype — built to be measured, not believed.</p>
+  </section>
+</main>
+
+<footer>
+  <p>MeshName — Crazy Concepts &ldquo;Future Stack&rdquo;. Simulation-scale
+  prototype, honestly labelled.</p>
+</footer>
+
+<script src="meshname.js"></script>
+</body>
+</html>
